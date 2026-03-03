@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #25324B;
+        background-color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: 700;
+        color: #25324B;
+        line-height: 1.2;
+    }
+}
+
+@layer components {
+    .container-main {
+        @apply max-w-[1280px] mx-auto px-6;
+    }
+
+    /* Skeleton loading animation */
+    .skeleton {
+        @apply bg-gradient-to-r from-light-bg via-white to-light-bg bg-[length:400%_100%] animate-pulse;
+    }
+}
+
+@layer utilities {
+    .clip-hero {
+        clip-path: ellipse(80% 100% at 100% 50%);
+    }
+
+    .clip-cta {
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 80% 100%, 0 100%);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f2f4;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d6ddeb;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7c8493;
+}
