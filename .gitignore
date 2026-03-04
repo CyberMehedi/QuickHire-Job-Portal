@@ -1,0 +1,14 @@
+# ── Environment files (contain secrets) ─────────────────────────────────────
+backend/.env
+frontend/.env
+
+# ── Node ─────────────────────────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── OS / Editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+*.log

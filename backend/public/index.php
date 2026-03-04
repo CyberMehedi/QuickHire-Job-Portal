@@ -8,6 +8,13 @@ ini_set('display_startup_errors', '0');
 ini_set('log_errors', '1');
 error_reporting(E_ALL);
 
+// ── Load config (also parses backend/.env if present) ───────────────────────
+$_config = require dirname(__DIR__) . '/config.php';
+if (!defined('JWT_SECRET')) {
+    define('JWT_SECRET', $_config['jwt_secret']);
+}
+unset($_config);
+
 // ── Autoloader ─────────────────────────────────────────────────────────────
 spl_autoload_register(function (string $class): void {
     // Namespace prefix: App\ → src/
